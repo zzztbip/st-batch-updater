@@ -4,40 +4,134 @@
 
 > [!IMPORTANT]
 > **서버 플러그인과 UI 확장이 모두 필요합니다.** 같은 저장소 주소를 두 번 사용합니다. 서버 플러그인은 Git 작업을 처리하고, UI 확장은 실리태번에 **확장 업데이트** 버튼을 추가합니다.
->
-> PC에서 실리태번을 켜고 휴대폰으로 접속한다면 서버 작업은 PC에서 한 번만 하세요. 휴대폰에 따로 설치할 프로그램은 없습니다.
 
 ## 처음 설치하기
 
-서버를 실행하는 기기에 [Git](https://git-scm.com/downloads)이 필요합니다. 이미 설치했는지 확인하려면 터미널에 `git --version`을 입력하세요. 별도의 npm 패키지 설치는 필요 없습니다.
+**실리태번 서버를 실행하는 기기**를 기준으로 아래에서 한 가지 방법만 선택하세요. 서버를 다시 켠 다음에는 [UI 확장 설치](#ui-확장-설치)까지 진행해야 합니다.
 
-### 1. 서버 플러그인 설치
+| 사용 환경 | 서버 플러그인 설치 방법 |
+| --- | --- |
+| Windows PC에서 실리태번 실행 | [Windows · 명령 프롬프트](#windows-명령-프롬프트) |
+| 안드로이드 기기에서 직접 실행 | [안드로이드 · Termux](#안드로이드-termux) |
+| Mac에서 실리태번 실행 | [macOS · 터미널](#macos-터미널) |
+| 아이폰이나 갤럭시로 PC 또는 Mac에 접속 | 서버가 실행 중인 [PC](#windows-명령-프롬프트) 또는 [Mac](#macos-터미널)에만 설치합니다. 휴대폰에는 따로 설치할 프로그램이 없습니다. |
+| 다른 사람이 운영하는 서버에 접속 | 서버 관리자에게 플러그인 설치와 활성화를 요청하세요. |
 
-1. 실리태번 서버를 종료합니다. Windows라면 서버가 실행 중인 명령 프롬프트에서 `Ctrl+C`를 누르세요.
-2. 파일 탐색기에서 **`Start.bat`과 `server.js`가 있는 실리태번 폴더**를 엽니다. 주소창에 `cmd`를 입력하고 Enter를 누릅니다. macOS나 Linux에서는 같은 폴더에서 터미널을 엽니다.
-3. 아래 명령어를 한 줄 그대로 붙여넣고 Enter를 누릅니다.
+서버 기기에 [Git](https://git-scm.com/downloads)이 필요합니다. `git --version`으로 설치 여부를 확인하세요. 이 플러그인을 위해 따로 `npm install`을 실행할 필요는 없습니다.
 
-```sh
+> [!CAUTION]
+> `enableServerPlugins`는 서버 플러그인 전체에 적용됩니다. 플러그인은 서버가 접근할 수 있는 파일을 읽거나 변경할 수 있으므로 신뢰하는 플러그인만 설치하세요.
+
+### 서버 플러그인 설치
+
+아래 명령어는 **`server.js`와 `config.yaml`이 있는 실리태번 폴더**에서 실행합니다. 설치 명령에 이미 `plugins/`가 포함되어 있으므로 `plugins` 폴더 안으로 들어가지 마세요. 설치가 끝나면 `plugins/st-batch-updater/index.mjs`가 생깁니다.
+
+#### Windows 명령 프롬프트
+
+1. 서버 실행 창에서 **Ctrl + C**를 누릅니다. 종료 확인이 나오면 `Y`를 입력합니다.
+2. 파일 탐색기에서 `Start.bat`이 있는 실리태번 폴더를 엽니다. 주소창에 `cmd`를 입력하고 Enter를 누릅니다.
+3. 열린 창에 아래 명령을 붙여넣고 Enter를 누릅니다.
+
+```bat
 git clone https://github.com/zzztbip/st-batch-updater.git plugins/st-batch-updater
 ```
 
-실리태번 폴더 안에 `plugins/st-batch-updater/index.mjs`가 생기면 정상입니다. 명령어에 이미 `plugins/`가 들어 있으므로 **실리태번 최상위 폴더에서** 실행하세요.
+4. 설치가 끝나면 같은 창에서 설정 파일을 엽니다.
 
-### 2. 서버 플러그인 켜기
+```bat
+notepad config.yaml
+```
 
-1. 같은 실리태번 폴더의 `config.yaml`을 메모장 등으로 엽니다.
-2. `Ctrl+F`로 `enableServerPlugins:`를 찾고 아래처럼 설정합니다. 이미 `true`라면 그대로 두세요. 항목이 없을 때만 줄 맨 앞에 들여쓰기 없이 추가합니다.
+5. **Ctrl + F**로 `enableServerPlugins:`를 찾아 아래처럼 설정합니다. 이미 `true`라면 그대로 두고, 항목이 없을 때만 들여쓰기 없이 한 줄을 추가하세요.
 
 ```yaml
 enableServerPlugins: true
 ```
 
-3. 파일을 저장하고 평소처럼 `Start.bat` 등으로 서버를 다시 시작합니다.
+6. **Ctrl + S**로 저장하고 메모장을 닫습니다. `Start.bat`을 더블클릭해 서버를 켠 뒤 [UI 확장 설치](#ui-확장-설치)로 이동하세요.
 
-> [!CAUTION]
-> 이 설정은 서버 플러그인 전체에 적용됩니다. 서버 플러그인은 서버가 접근할 수 있는 파일을 읽거나 변경할 수 있으므로 신뢰하는 플러그인만 설치하세요. 서버에 접근할 수 없는 호스팅 이용자는 관리자에게 1~2단계를 요청해야 합니다.
+#### 안드로이드 Termux
 
-### 3. 실리태번 화면에서 UI 확장 설치
+1. 서버가 실행 중인 Termux에서 **Ctrl + C**를 누릅니다. 화면 키보드 위의 **CTRL**을 누른 다음 **C**를 입력해도 됩니다.
+2. 홈 폴더에 설치했다면 아래 명령으로 이동합니다. 다른 위치에 설치했다면 평소 서버를 켜는 폴더로 이동하세요.
+
+```sh
+cd ~/SillyTavern
+```
+
+3. `ls server.js config.yaml`을 입력해 두 파일이 모두 보이는지 확인합니다. 파일을 찾을 수 없다고 나오면 설치 경로부터 확인하세요.
+4. Git이나 편집기 nano가 없다면 아래 명령으로 설치합니다.
+
+```sh
+pkg install git nano
+```
+
+5. 서버 플러그인을 설치합니다.
+
+```sh
+git clone https://github.com/zzztbip/st-batch-updater.git plugins/st-batch-updater
+```
+
+6. 설정 파일을 엽니다.
+
+```sh
+nano config.yaml
+```
+
+`enableServerPlugins:`를 찾아 아래처럼 설정합니다. 이미 `true`라면 그대로 두고, 항목이 없을 때만 들여쓰기 없이 한 줄을 추가하세요.
+
+```yaml
+enableServerPlugins: true
+```
+
+**Ctrl + O → Enter → Ctrl + X** 순서로 저장하고 편집기를 닫습니다.
+
+7. 같은 폴더에서 서버를 다시 실행합니다.
+
+```sh
+bash start.sh
+```
+
+서버가 켜지면 브라우저에서 실리태번을 새로고침하고 [UI 확장 설치](#ui-확장-설치)로 이동하세요.
+
+#### macOS 터미널
+
+1. 서버가 실행 중인 터미널에서 **Control + C**를 누릅니다. 런처를 사용한다면 런처에서 서버를 종료하세요.
+2. **Command + Space**를 누르고 ‘터미널’을 검색해 엽니다.
+3. `cd`를 입력하고 **공백을 한 칸** 넣습니다. Finder에서 실리태번 폴더를 터미널로 끌어다 놓고 Return을 누릅니다. 홈 폴더에 설치했다면 `cd ~/SillyTavern`을 입력해도 됩니다.
+4. `ls server.js config.yaml`로 두 파일이 모두 보이는지 확인하고 아래 명령으로 서버 플러그인을 설치합니다.
+
+```sh
+git clone https://github.com/zzztbip/st-batch-updater.git plugins/st-batch-updater
+```
+
+5. 설정 파일을 엽니다.
+
+```sh
+nano config.yaml
+```
+
+`enableServerPlugins:`를 찾아 아래처럼 설정합니다. 이미 `true`라면 그대로 두고, 항목이 없을 때만 들여쓰기 없이 한 줄을 추가하세요.
+
+```yaml
+enableServerPlugins: true
+```
+
+**Control + O → Return → Control + X** 순서로 저장하고 편집기를 닫습니다.
+
+6. 같은 폴더에서 서버를 다시 실행합니다. 런처를 사용한다면 평소처럼 런처에서 시작하세요.
+
+```sh
+bash start.sh
+```
+
+서버가 켜지면 브라우저에서 실리태번을 새로고침하고 [UI 확장 설치](#ui-확장-설치)로 이동하세요.
+
+Linux에서도 터미널로 실리태번 폴더에 들어간 뒤 위의 4~6단계를 따르면 됩니다.
+
+### UI 확장 설치
+
+**모든 환경에서 공통으로 진행합니다.** 서버 플러그인 설치에 사용한 저장소 주소를 이번에는 실리태번 화면에 입력합니다.
 
 1. 상단 **퍼즐 아이콘 → 확장 프로그램 설치(Install extension)**를 엽니다.
 2. 아래 **주소만** 붙여넣습니다. 브랜치 입력란은 비워 둡니다.
@@ -73,7 +167,7 @@ https://github.com/zzztbip/st-batch-updater.git
 UI 확장과 서버 플러그인은 각각 설치한 위치에서 업데이트합니다.
 
 1. 실리태번의 **확장 프로그램 관리**에서 **확장 일괄 업데이트**를 업데이트합니다.
-2. 서버를 종료하고 1단계와 같은 실리태번 최상위 폴더에서 아래 명령어를 실행합니다.
+2. 서버를 종료하고 `server.js`와 `config.yaml`이 있는 실리태번 폴더에서 아래 명령어를 실행합니다.
 
 ```sh
 git -C plugins/st-batch-updater pull --ff-only
@@ -101,4 +195,4 @@ git -C plugins/st-batch-updater pull --ff-only
 
 다른 서버 플러그인을 사용 중이라면 `enableServerPlugins` 설정은 그대로 두세요.
 
-[실리태번 공식 확장 안내](https://docs.sillytavern.app/extensions/) · [서버 플러그인 안내](https://docs.sillytavern.app/for-contributors/server-plugins/)
+[실리태번 공식 확장 안내](https://docs.sillytavern.app/extensions/) · [서버 플러그인 안내](https://docs.sillytavern.app/for-contributors/server-plugins/) · [안드로이드 설치 환경](https://docs.sillytavern.app/installation/android-%28termux%29/) · [macOS와 Linux 설치 환경](https://docs.sillytavern.app/installation/linuxmacos/)
